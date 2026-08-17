@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For Vera — Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700&family=Caveat:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #eef1f4;
+    --ink: #2b3038;
+    --ink-soft: #5c6470;
+    --helsinki-blue: #6f8fae;
+    --berlin-stone: #c9a876;
+    --berlin-slate: #4a5568;
+    --accent: #b5533c;
+    --card: #fbf9f5;
+    --card-line: #e1ddd2;
+
+    /* old paper palette for the poem section */
+    --paper: #f2e8d0;
+    --paper-shadow: #d9c69f;
+    --ink-brown: #4a3728;
+    --ink-brown-soft: #7a6248;
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Nunito', sans-serif;
+    --font-hand: 'Caveat', cursive;
+    --font-type: 'Special Elite', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section { position: relative; padding: 90px 24px; max-width: 680px; margin: 0 auto; }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    max-width: none;
+    background: linear-gradient(180deg, #dde5ec 0%, #eef1f4 55%, #eef1f4 100%);
+  }
+
+  .horizon{ position: absolute; bottom: 0; left: 0; width: 100%; line-height: 0; z-index: 0; }
+  .horizon svg{ width: 100%; height: auto; display: block; }
+
+  .bird{ position: absolute; color: var(--berlin-slate); opacity: 0.5; animation: glide 18s linear infinite; }
+  @keyframes glide{
+    0%{ transform: translateX(-10vw) translateY(0); }
+    50%{ transform: translateX(50vw) translateY(-12px); }
+    100%{ transform: translateX(110vw) translateY(0); }
+  }
+
+  /* route line motif: Helsinki <-> Berlin, dashed flight path */
+  .route{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0s;
+  }
+  .route .dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--helsinki-blue); }
+  .route .dot.b{ background: var(--berlin-slate); }
+  .route .dashes{
+    width: 60px; height: 1px;
+    background-image: linear-gradient(to right, var(--ink-soft) 40%, transparent 0%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    position: relative;
+  }
+  .route .dashes svg{ position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 14px; color: var(--ink-soft); }
+
+  .eyebrow{
+    font-family: var(--font-hand);
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+    position: relative; z-index: 1;
+  }
+
+  .hero-name{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.8rem, 12vw, 5.2rem);
+    margin: 0;
+    line-height: 1.05;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .hero-name span{ display: inline-block; opacity: 0; transform: translateY(18px); animation: fadeUp 0.6s ease forwards; }
+
+  @keyframes fadeUp{ to{ opacity: 1; transform: translateY(0); } }
+
+  .hero-sub{
+    margin-top: 18px;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    color: var(--ink-soft);
+    max-width: 40ch;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.4s;
+    position: relative; z-index: 1;
+  }
+
+  .scroll-cue{
+    margin-top: 48px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.8s, bounce 2s ease-in-out infinite 2.6s;
+    position: relative; z-index: 1;
+  }
+  @keyframes bounce{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(6px); } }
+
+  /* ---------- HEADERS ---------- */
+  .kicker{
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    color: var(--helsinki-blue);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  h2.section-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    text-align: center;
+    margin: 0 0 16px;
+    line-height: 1.25;
+  }
+  .section-hint{
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+  }
+
+  /* (watermarks removed) */
+
+  .progress{
+    text-align: center;
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    color: var(--helsinki-blue);
+    margin-bottom: 36px;
+    min-height: 1.6rem;
+    position: relative; z-index: 1;
+  }
+
+  .stanza{
+    position: relative;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 140px 90px at 12% 15%, rgba(217,198,159,0.55), transparent 60%),
+      radial-gradient(ellipse 160px 100px at 88% 85%, rgba(217,198,159,0.5), transparent 60%),
+      var(--paper);
+    border: 1px solid var(--paper-shadow);
+    padding: 32px 30px;
+    margin: 0 auto 30px;
+    max-width: 560px;
+    box-shadow:
+      0 14px 30px -18px rgba(74,55,40,0.4),
+      inset 0 0 0 1px rgba(255,255,255,0.15);
+    transform: rotate(var(--tilt, 0deg));
+    clip-path: polygon(
+      0.6% 2%, 12% 0%, 30% 1.2%, 55% 0%, 78% 1%, 99.4% 0.3%,
+      100% 20%, 99.3% 45%, 100% 70%, 99.5% 98%,
+      82% 100%, 60% 99%, 38% 100%, 15% 99.2%, 0% 100%,
+      0.5% 75%, 0% 50%, 0.7% 25%
+    );
+  }
+  .stanza:nth-child(odd){ --tilt: -0.6deg; }
+  .stanza:nth-child(even){ --tilt: 0.5deg; }
+
+
+  .stanza .stanza-line{
+    display: block;
+    font-family: var(--font-type);
+    font-size: clamp(0.92rem, 2.8vw, 1.02rem);
+    line-height: 1.9;
+    color: var(--ink-brown-soft);
+    letter-spacing: 0.01em;
+  }
+  .stanza .stanza-line.pickable{
+    color: var(--ink-brown);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 2px;
+    padding: 2px 4px;
+    margin: 0 -4px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .stanza .stanza-line.pickable:hover{ background-color: rgba(181,83,60,0.1); }
+  .stanza .stanza-line.pickable.picked{
+    background-color: rgba(181,83,60,0.18);
+    color: var(--accent);
+    cursor: default;
+  }
+  .stanza .stanza-line.pickable.picked::after{
+    content: " ✓";
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+
+  /* ---------- FINAL POEM REVEAL — folded letter ---------- */
+  #finalPoemSection{
+    text-align: center;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.9s ease, max-height 1.2s ease;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  #finalPoemSection.revealed{
+    opacity: 1;
+    max-height: 900px;
+    padding-top: 60px;
+    padding-bottom: 30px;
+  }
+  .final-poem-jar{
+    position: relative;
+    background:
+      radial-gradient(ellipse 180px 110px at 10% 90%, rgba(217,198,159,0.5), transparent 60%),
+      radial-gradient(ellipse 200px 120px at 92% 10%, rgba(217,198,159,0.45), transparent 60%),
+      var(--paper);
+    border: 1px solid var(--paper-shadow);
+    padding: 46px 34px;
+    box-shadow: 0 16px 34px -18px rgba(74,55,40,0.45);
+  }
+  .final-poem-jar::before{
+    content: '';
+    position: absolute;
+    top: 50%; left: 8%;
+    width: 84%;
+    height: 1px;
+    background: rgba(74,55,40,0.12);
+  }
+  .final-poem-jar p{
+    font-family: var(--font-hand);
+    font-size: clamp(1.35rem, 4.8vw, 1.8rem);
+    line-height: 1.85;
+    color: var(--ink-brown);
+    margin: 0;
+  }
+  .wax-seal{
+    position: absolute;
+    bottom: -18px; right: 20px;
+    width: 42px; height: 42px;
+    color: var(--accent);
+    opacity: 0.85;
+  }
+
+  /* ---------- CLOSING ---------- */
+  #closing{ text-align: center; padding-bottom: 140px; position: relative; }
+  .candle-wrap{ display:flex; justify-content:center; margin-bottom: 28px; position: relative; z-index: 1; }
+  .flame{ transform-origin: bottom center; animation: flicker 1.4s ease-in-out infinite; }
+  @keyframes flicker{ 0%,100%{ transform: scaleY(1) scaleX(1); } 50%{ transform: scaleY(1.12) scaleX(0.94); } }
+  .flame.blown{ animation: none; opacity: 0; transition: opacity 0.4s ease; }
+
+  .candle-hint{ font-family: var(--font-hand); font-size: 1.2rem; color: var(--ink-soft); position: relative; z-index: 1; }
+
+  .final-message{
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    margin-top: 20px;
+    position: relative; z-index: 1;
+  }
+  .final-message.show{ opacity: 1; transform: translateY(0); }
+  .final-message p{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    line-height: 1.6;
+    max-width: 42ch;
+    margin: 0 auto 18px;
+  }
+  .signature{ font-family: var(--font-hand); font-size: 1.6rem; color: var(--helsinki-blue); }
+
+  .balloon{
+    position: fixed; bottom: -80px; width: 34px; height: 42px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0; pointer-events: none; z-index: 5;
+  }
+  @keyframes floatUp{
+    0%{ opacity: 0.95; transform: translateY(0) translateX(0); }
+    100%{ opacity: 0; transform: translateY(-115vh) translateX(var(--sway)); }
+  }
+
+  footer{
+    text-align: center;
+    font-size: 0.75rem;
+    color: #9aa39e;
+    padding: 30px 16px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  footer .footer-route{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <svg class="bird" style="top:14%; left:10%; width:22px;" viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6 Q6 0 12 6 Q18 0 24 6"/></svg>
+  <svg class="bird" style="top:22%; right:16%; width:16px; animation-delay:-6s;" viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6 Q6 0 12 6 Q18 0 24 6"/></svg>
+  <svg class="bird" style="top:10%; right:34%; width:12px; animation-delay:-11s;" viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6 Q6 0 12 6 Q18 0 24 6"/></svg>
+
+  <div class="eyebrow">a little something, from far away —</div>
+  <h1 class="hero-name" id="heroName"></h1>
+  <p class="hero-sub">for someone who finds poetry in ordinary things, and turns ordinary days into art.</p>
+  <div class="scroll-cue">scroll ↓</div>
+
+  <div class="horizon">
+    <svg viewBox="0 0 600 170" preserveAspectRatio="none">
+      <rect x="0" y="140" width="600" height="30" fill="#dcd3bd" opacity="0.5"/>
+
+      <!-- curvy dotted route: Costa Rica to Finland -->
+      <path id="routeArc" d="M60 128 C 160 34, 430 30, 536 96"
+            fill="none" stroke="#6f8fae" stroke-width="2.5"
+            stroke-dasharray="1 10" stroke-linecap="round"/>
+
+      <g id="routePlane" transform="translate(300,58) rotate(-18)">
+        <path d="M0 0 L14 3 L0 6 L3 3 Z" fill="#4a5568"/>
+      </g>
+
+      <!-- Costa Rica — supplied silhouette, converted to inline SVG outline -->
+<g transform="translate(4,70) scale(0.55)" fill="none" stroke="#6f8fae" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+        <path d="M 8.6,0 5.9,3.8 4.8,8.1 3.5,9.2 1.1,9.2 0,10.4 0.3,13 5.1,15.9 7,18.2 6.5,22 0.5,28.9 0.3,33.2 7.3,45.1 8.6,46 15.3,46.5 18.8,50.3 21.8,56.1 23.9,56.6 25,55.8 25.5,53.2 28.8,51.2 30.6,48.3 30.4,45.1 29,43.4 21.2,39.3 19.1,37.3 19.9,35.8 24.2,36.4 28.8,41.6 34.9,44.2 36.3,48.8 36.3,53.5 39.5,57.8 48.9,59.5 60.2,65.9 66.1,71.4 68,76 68,80.3 66.9,83.5 64.5,86.1 64.5,88.2 66.7,91 70.7,93.9 76.3,93.9 79,95.1 79.8,93.9 79.3,90.2 73.4,85 73.9,83.8 75.5,84.1 83.6,88.7 83.9,91.9 82.5,94.2 82.5,96 86.8,99.4 88.4,99.7 87.4,96 91.7,92.8 92.5,90.2 92.2,86.4 90.1,81.8 94.4,79.5 95.4,77.7 94.9,74.6 89.2,71.1 89,59.8 90.3,58.7 90.9,55.2 97.3,58.4 99.7,57.2 99.7,55.5 92.2,50.9 84.9,38.7 75.5,28.6 71.5,21.7 70.7,16.8 68.5,11.3 66.4,10.1 65.6,14.7 59.7,16.8 51.6,14.7 47.3,9.8 42.2,8.4 37.6,5.2 35.8,4.9 29,9.2 16.7,3.5 12.4,2.6 Z"/>
+      </g>      <text x="60" y="156" font-family="Nunito, sans-serif" font-size="12" font-weight="700" fill="#5c6470" text-anchor="middle">Costa Rica</text>
+
+      <!-- Finland — supplied silhouette, converted to inline SVG outline -->
+<g transform="translate(512,7) scale(0.42,0.9)" fill="none" stroke="#6f8fae" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+        <path d="M 65.8,0 51.1,2.2 44.6,14 38.8,16.1 29.3,14 21.5,15 15.3,14 7.8,7.4 0,12.1 13.4,19.3 24.4,23.6 27.4,42.9 41.4,50.1 41.4,54.5 4.6,74.2 3.9,94.1 21.5,99.9 63.8,94.8 99.7,74.5 86.3,66.4 89.6,61.9 82.4,54.9 85,46.8 77.5,33.7 86.3,28 73.6,19 78.8,6.3 Z"/>
+      </g>      <text x="553" y="151" font-family="Nunito, sans-serif" font-size="12" font-weight="700" fill="#5c6470" text-anchor="middle">Finland</text>
+    </svg>
+  </div>
+</section>
+
+<!-- STANZAS -->
+<section id="stanzas">
+
+  <div class="kicker">for the poet in you</div>
+  <h2 class="section-title">find the lines meant for you</h2>
+  <p class="section-hint">Four small stanzas — written in German and Finnish, just for this page. In each one, a line or two is meant to be found — tap them. Once you've found all of them, they'll gather into one English verse below.</p>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="stanza" data-stanza="0">
+    <span class="stanza-line pickable" data-line="0">Stiller Freund aus jeder Ferne,</span>
+    <span class="stanza-line">diese Seite ist ein offenes Fenster.</span>
+    <span class="stanza-line pickable" data-line="1">dein Atem füllt noch das Zimmer, in dem ich bin,</span>
+    <span class="stanza-line">obwohl er die halbe Erde durchquert hat, um mich zu erreichen.</span>
+  </div>
+
+  <div class="stanza" data-stanza="1">
+    <span class="stanza-line">Linnut eivät tiedä, kuinka kauas olet mennyt,</span>
+    <span class="stanza-line pickable" data-line="2">anna linnunlaulun sanoa se, mitä puhelin ei voi,</span>
+    <span class="stanza-line">päivät ovat pitkiä siellä myös, luulen,</span>
+    <span class="stanza-line pickable" data-line="3">anna tämän kesäyön poistaa kaipuu.</span>
+  </div>
+
+  <div class="stanza" data-stanza="2">
+    <span class="stanza-line pickable" data-line="4">Ich höre, wie Dinge wachsen, dort wo du bist,</span>
+    <span class="stanza-line">auch von hier aus, auch ungesehen,</span>
+    <span class="stanza-line pickable" data-line="5">ein Frieden entfaltet sich langsam, wie eine Blume,</span>
+    <span class="stanza-line">die sich öffnet, weil sie dem Licht vertraut.</span>
+  </div>
+
+  <div class="stanza" data-stanza="3">
+    <span class="stanza-line">kartta välillämme kasvaa yhä pidemmäksi,</span>
+    <span class="stanza-line pickable" data-line="6">mutta uskollinen ystävä, vaikka kaukana,</span>
+    <span class="stanza-line">laskee yhä samat tähdet kuin sinäkin,</span>
+    <span class="stanza-line pickable" data-line="7">ja pitää sinut yhä lähellä, yhä lähellä.</span>
+  </div>
+</section>
+
+<!-- FINAL POEM REVEAL -->
+<section id="finalPoemSection">
+  <div class="kicker">and there it is</div>
+  <h2 class="section-title">your verse</h2>
+  <div class="final-poem-jar">
+    <p id="finalPoemOutput"></p>
+    <svg class="wax-seal" viewBox="0 0 48 48" fill="currentColor">
+      <circle cx="24" cy="24" r="20" opacity="0.9"/>
+      <text x="24" y="29" font-family="Fraunces, serif" font-size="16" font-style="italic" text-anchor="middle" fill="#f2e8d0">V</text>
+    </svg>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="kicker">last thing</div>
+  <h2 class="section-title">make a wish</h2>
+  <div class="candle-wrap">
+    <svg width="60" height="110" viewBox="0 0 60 110">
+      <rect x="24" y="40" width="12" height="60" rx="3" fill="#fff" stroke="#e1ddd2" stroke-width="2"/>
+      <rect x="24" y="40" width="12" height="60" rx="3" fill="#f6f3ec" opacity="0.5"/>
+      <path class="flame" id="flame" d="M30 8 C22 20 22 30 30 38 C38 30 38 20 30 8 Z" fill="#b5533c"/>
+    </svg>
+  </div>
+  <div class="candle-hint" id="candleHint">tap the flame and make a wish</div>
+  <div class="final-message" id="finalMessage">
+    <p>Happy birthday, Vera. However far apart we are, I'm so glad the same sky gets to hold both of us tonight.</p>
+    <div class="signature">— with love, [Your Name]</div>
+  </div>
+</section>
+
+<footer>
+  <div>made with a little bit of code, and a lot of thinking of you</div>
+  <div class="footer-route">Helsinki ↔ Berlin, always closer than the map says</div>
+</footer>
+
+<script>
+  // ---- HERO NAME TYPE-ON ----
+  const FRIEND_NAME = "Vera";
+  const heroNameEl = document.getElementById('heroName');
+  [...FRIEND_NAME].forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.animationDelay = (0.35 + i * 0.07) + 's';
+    heroNameEl.appendChild(span);
+  });
+  document.title = "For " + FRIEND_NAME + " — Happy Birthday";
+
+  // ---- STANZA LINE PICKING ----
+  const lineText = {
+    0: "quiet friend from every distance,",
+    1: "your breath still fills the room I'm in.",
+    2: "let the birdsong say what the phone won't,",
+    3: "let this summer night undo the ache.",
+    4: "I hear things growing where you are,",
+    5: "some peace unfolds slowly, like a flower.",
+    6: "but a steady friend, however far,",
+    7: "still holds you close, still holds you close."
+  };
+  const totalLines = Object.keys(lineText).length;
+  const picked = new Set();
+
+  const progressEl = document.getElementById('progress');
+  const finalSection = document.getElementById('finalPoemSection');
+  const finalOutput = document.getElementById('finalPoemOutput');
+
+  function updateProgress(){
+    if (picked.size === 0){
+      progressEl.textContent = '';
+    } else if (picked.size < totalLines){
+      progressEl.textContent = picked.size + ' of ' + totalLines + ' lines found';
+    } else {
+      progressEl.textContent = 'all found ✨';
+    }
+  }
+
+  function revealFinalPoem(){
+    const ordered = [...picked].sort((a,b) => a-b);
+    finalOutput.innerHTML = ordered.map(i => lineText[i]).join('<br>');
+    finalSection.classList.add('revealed');
+    setTimeout(() => {
+      finalSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+  }
+
+  document.querySelectorAll('.stanza-line.pickable').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.line, 10);
+      if (picked.has(idx)) return;
+      picked.add(idx);
+      el.classList.add('picked');
+      updateProgress();
+      if (picked.size === totalLines){
+        revealFinalPoem();
+      }
+    });
+  });
+
+  // ---- CANDLE / CLOSING ----
+  const flame = document.getElementById('flame');
+  const candleHint = document.getElementById('candleHint');
+  const finalMessage = document.getElementById('finalMessage');
+  let blown = false;
+
+  flame.addEventListener('click', () => {
+    if (blown) return;
+    blown = true;
+    flame.classList.add('blown');
+    candleHint.textContent = 'wish made ✨';
+    finalMessage.classList.add('show');
+    launchBalloons();
+  });
+
+  function launchBalloons(){
+    const colors = ['#6f8fae','#c9a876','#b5533c','#4a5568'];
+    for(let i=0;i<14;i++){
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = (5 + Math.random()*90) + 'vw';
+        b.style.background = colors[i % colors.length];
+        b.style.setProperty('--sway', (Math.random()*80 - 40) + 'px');
+        b.style.animation = 'floatUp ' + (5 + Math.random()*3) + 's ease-in forwards';
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 9000);
+      }, i * 150);
+    }
+  }
+</script>
+</body>
+</html>
